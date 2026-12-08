@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Munier AI Video</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+}
+h1 {
+  text-align: center;
+  color: #55d6be;
+}
+.subtitle {
+  text-align: center;
+  color: #b8c4d8;
+}
+.card {
+  background: #1c293b;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 22px;
+}
+label {
+  display: block;
+  margin: 16px 0 8px;
+}
+textarea, select, input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #46556b;
+  background: #101827;
+  color: white;
+  font-size: 16px;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #55d6be;
+  color: #10202a;
+  font-size: 17px;
+  font-weight: bold;
+}
+#message {
+  margin-top: 18px;
+  line-height: 1.8;
+  color: #ffcf70;
+}
+footer {
+  text-align: center;
+  color: #8998ad;
+  margin-top: 30px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Munier AI Video</h1>
+<p class="subtitle">منصتك الإبداعية لصناعة الفيديو بالذكاء الاصطناعي</p>
+
+<div class="card">
+
+<label>وصف الفيديو الذي تريد إنشاءه</label>
+<textarea id="prompt" placeholder="اكتب فكرتك هنا... مثال: أسد يمشي في غابة بطريقة واقعية"></textarea>
+
+<label>أو اختر صورة لتحويلها إلى فيديو</label>
+<input type="file" id="image" accept="image/*">
+
+<label>مدة الفيديو</label>
+<select id="duration">
+<option value="30">30 ثانية</option>
+<option value="60">دقيقة واحدة</option>
+<option value="180">3 دقائق</option>
+<option value="300">5 دقائق</option>
+<option value="600">10 دقائق</option>
+<option value="900">15 دقيقة</option>
+</select>
+
+<label>جودة الفيديو المستهدفة</label>
+<select id="quality">
+<option>أفضل جودة متاحة</option>
+<option>1080p</option>
+<option>4K إذا كان مدعوماً</option>
+</select>
+
+<label>أسلوب الفيديو</label>
+<select id="style">
+<option>واقعي</option>
+<option>سينمائي</option>
+<option>كرتوني</option>
+<option>خيال علمي</option>
+<option>أنيميشن</option>
+</select>
+
+<button onclick="createVideo()">إنشاء الفيديو</button>
+
+<div id="message"></div>
+
+</div>
+
+<footer>
+Munier AI Video © 2026
+</footer>
+
+</div>
+
+<script>
+function createVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const image = document.getElementById("image").files.length;
+  const message = document.getElementById("message");
+
+  if (!prompt && !image) {
+    message.textContent = "يرجى كتابة وصف الفيديو أو اختيار صورة أولاً.";
+    return;
+  }
+
+  message.textContent =
+    "تم استلام فكرتك. واجهة التطبيق جاهزة، لكن يلزم ربط محرك توليد فيديو بالذكاء الاصطناعي حتى يبدأ إنشاء الفيديو فعلياً.";
+}
+</script>
+
+</body>
+</html>
